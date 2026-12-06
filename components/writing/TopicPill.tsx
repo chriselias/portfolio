@@ -1,4 +1,4 @@
-import type { Topic } from '@/lib/content/schema'
+import type { Topic } from '@/lib/content/topics'
 
 export function TopicPill({ topic }: { topic: Topic | string }) {
   return (

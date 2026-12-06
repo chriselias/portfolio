@@ -1,6 +1,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
+import os from 'node:os'
+import { createArticle } from '@/scripts/new-article'
 import { formatDate } from './format'
 import {
   ContentError,
@@ -17,8 +19,12 @@ import {
 const root = path.join(__dirname, '__fixtures__/good')
 // .DS_Store is gitignored, so create the stray file at runtime.
 const dsStore = path.join(root, 'writing/.DS_Store')
+const tmpDraftRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'drafts-'))
 beforeAll(() => fs.writeFileSync(dsStore, ''))
-afterAll(() => fs.rmSync(dsStore, { force: true }))
+afterAll(() => {
+  fs.rmSync(dsStore, { force: true })
+  fs.rmSync(tmpDraftRoot, { recursive: true, force: true })
+})
 
 describe('articles', () => {
   it('lists published articles newest first and skips stray entries', () => {
@@ -91,6 +97,26 @@ describe('validation', () => {
     const bad = path.join(__dirname, '__fixtures__/bad-topic')
     expect(() => getArticles({ root: bad })).toThrowError(ContentError)
     expect(() => getArticles({ root: bad })).toThrowError(/writing\/oops\/index\.mdx.*topic/)
+  })
+})
+
+describe('review fixes', () => {
+  it('malformed YAML throws ContentError naming the file', () => {
+    const bad = path.join(__dirname, '__fixtures__/bad-yaml')
+    expect(() => getArticles({ root: bad })).toThrowError(ContentError)
+    expect(() => getArticles({ root: bad })).toThrowError(
+      /writing\/broken\/index\.mdx: invalid YAML/,
+    )
+  })
+
+  it('a published article must have a description', () => {
+    const root = path.join(__dirname, '__fixtures__/no-description')
+    expect(() => getArticles({ root })).toThrowError(/writing\/empty\/index\.mdx: description/)
+  })
+
+  it('a draft may have an empty description', () => {
+    createArticle({ title: 'Blank', root: tmpDraftRoot, today: '2026-12-06' })
+    expect(getArticle('blank', { root: tmpDraftRoot, includeDrafts: true })).toBeDefined()
   })
 })
 

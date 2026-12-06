@@ -1,7 +1,8 @@
 'use client'
 
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import { TOPICS, type ArticleMeta } from '@/lib/content/schema'
+import type { ArticleMeta } from '@/lib/content/schema'
+import { TOPICS } from '@/lib/content/topics'
 import { PostRow } from './PostRow'
 
 const CHIPS = ['All', ...TOPICS] as const

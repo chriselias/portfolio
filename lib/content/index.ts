@@ -29,8 +29,18 @@ function readEntries(root: string, collection: 'writing' | 'projects') {
     .filter((e) => e.isDirectory() && fs.existsSync(path.join(dir, e.name, 'index.mdx')))
     .map((e) => {
       const file = path.join(collection, e.name, 'index.mdx')
-      const { data, content } = matter(fs.readFileSync(path.join(root, file), 'utf8'))
-      return { slug: e.name, file, data, content }
+      try {
+        const {
+          data,
+          content,
+        } = // Passing options disables gray-matter's content cache, which would
+          // otherwise swallow a YAML error on the second read of the same file.
+          matter(fs.readFileSync(path.join(root, file), 'utf8'), {})
+        return { slug: e.name, file, data, content }
+      } catch (err) {
+        const reason = err instanceof Error ? err.message.split('\n')[0] : String(err)
+        throw new ContentError(`${file}: invalid YAML — ${reason}`)
+      }
     })
 }
 
