@@ -1,0 +1,33 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #fafafa;
+  --ink: #111111;
+  --body: #2a2a2a;
+  --muted: #5e5e5e;
+  --line: #dddddd;
+  --code-bg: #111111;
+  --accent: #d4f500;
+}
+
+.dark {
+  --bg: #0e0e0e;
+  --ink: #f5f5f5;
+  --body: #d4d4d4;
+  --muted: #a3a3a3;
+  --line: #2e2e2e;
+  --code-bg: #050505;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-code-bg: var(--code-bg);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
