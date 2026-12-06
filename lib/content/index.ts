@@ -6,6 +6,7 @@ import type { z } from 'zod'
 import { type ArticleMeta, articleSchema, type ProjectMeta, projectSchema } from './schema'
 
 export * from './schema'
+export { crossPostLinks } from './links'
 
 export class ContentError extends Error {
   name = 'ContentError'
@@ -95,11 +96,4 @@ export function getProjectArticle(
   opts: LoadOptions = {},
 ): ArticleMeta | undefined {
   return project.article ? getArticle(project.article, opts) : undefined
-}
-
-export function crossPostLinks(meta: ArticleMeta): { label: 'Medium' | 'LinkedIn'; href: string }[] {
-  const links: { label: 'Medium' | 'LinkedIn'; href: string }[] = []
-  if (meta.crossPosts?.medium) links.push({ label: 'Medium', href: meta.crossPosts.medium })
-  if (meta.crossPosts?.linkedin) links.push({ label: 'LinkedIn', href: meta.crossPosts.linkedin })
-  return links
 }

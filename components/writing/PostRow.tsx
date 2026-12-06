@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { formatDate } from '@/lib/content/format'
-import { crossPostLinks, type ArticleMeta } from '@/lib/content'
+import { crossPostLinks } from '@/lib/content/links'
+import type { ArticleMeta } from '@/lib/content/schema'
 
 export function PostRow({ post, latest = false }: { post: ArticleMeta; latest?: boolean }) {
   const also = crossPostLinks(post)
