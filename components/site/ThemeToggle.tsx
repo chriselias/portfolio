@@ -7,7 +7,11 @@ const subscribe = () => () => {}
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme()
-  const mounted = useSyncExternalStore(subscribe, () => true, () => false)
+  const mounted = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  )
   const dark = mounted && resolvedTheme === 'dark'
 
   return (
@@ -15,10 +19,10 @@ export function ThemeToggle() {
       type="button"
       onClick={() => setTheme(dark ? 'light' : 'dark')}
       aria-label="Switch between light and dark mode"
-      className="flex min-h-11 w-[134px] items-center justify-center gap-2 rounded-full border-[1.5px] border-ink px-4 py-2 text-sm font-semibold text-ink"
+      className="border-ink text-ink flex min-h-11 w-[134px] items-center justify-center gap-2 rounded-full border-[1.5px] px-4 py-2 text-sm font-semibold"
     >
-      <span className="relative inline-block size-3.5 overflow-hidden rounded-full bg-ink">
-        <span className="absolute top-[-1px] left-[5px] size-3 rounded-full bg-bg" />
+      <span className="bg-ink relative inline-block size-3.5 overflow-hidden rounded-full">
+        <span className="bg-bg absolute top-[-1px] left-[5px] size-3 rounded-full" />
       </span>
       <span className={mounted ? '' : 'invisible'}>{dark ? 'Light mode' : 'Dark mode'}</span>
     </button>

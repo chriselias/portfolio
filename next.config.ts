@@ -31,11 +31,20 @@ const codeTheme = {
   colors: { 'editor.background': '#111111', 'editor.foreground': '#EDEDED' },
   tokenColors: [
     { settings: { foreground: '#EDEDED' } },
-    { scope: ['comment', 'punctuation.definition.comment'], settings: { foreground: '#8A8A8A', fontStyle: 'italic' } },
-    { scope: ['keyword', 'storage', 'storage.type', 'storage.modifier', 'keyword.control'], settings: { foreground: '#D4F500' } },
+    {
+      scope: ['comment', 'punctuation.definition.comment'],
+      settings: { foreground: '#8A8A8A', fontStyle: 'italic' },
+    },
+    {
+      scope: ['keyword', 'storage', 'storage.type', 'storage.modifier', 'keyword.control'],
+      settings: { foreground: '#D4F500' },
+    },
     { scope: ['string', 'string.quoted'], settings: { foreground: '#BFE3FF' } },
     { scope: ['constant.numeric', 'constant.language'], settings: { foreground: '#FFB38A' } },
-    { scope: ['entity.name.function', 'support.function'], settings: { foreground: '#FFFFFF', fontStyle: 'bold' } },
+    {
+      scope: ['entity.name.function', 'support.function'],
+      settings: { foreground: '#FFFFFF', fontStyle: 'bold' },
+    },
     { scope: ['entity.name.tag', 'support.class.component'], settings: { foreground: '#D4F500' } },
   ],
 }
@@ -43,7 +52,12 @@ const codeTheme = {
 // Turbopack needs plugins by package name with JSON-serialisable options.
 const withMDX = createMDX({
   options: {
-    remarkPlugins: ['remark-frontmatter', 'remark-gfm', 'remark-unwrap-images', 'remark-mdx-images'],
+    remarkPlugins: [
+      'remark-frontmatter',
+      'remark-gfm',
+      'remark-unwrap-images',
+      'remark-mdx-images',
+    ],
     rehypePlugins: [
       'rehype-slug',
       ['rehype-pretty-code', { theme: codeTheme, keepBackground: false }],

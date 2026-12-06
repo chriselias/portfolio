@@ -8,7 +8,7 @@ export default function Counter() {
     <button
       type="button"
       onClick={() => setCount((c) => c + 1)}
-      className="rounded-full bg-ink px-6 py-3 font-semibold text-bg"
+      className="bg-ink text-bg rounded-full px-6 py-3 font-semibold"
     >
       Clicked {count} {count === 1 ? 'time' : 'times'}
     </button>

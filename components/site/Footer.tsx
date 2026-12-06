@@ -18,7 +18,7 @@ export function Footer() {
                   i === 0 ? 'pb-[22px]' : 'border-t border-[#444444] py-[22px]'
                 } ${i === elsewhere.length - 1 ? 'pb-0' : ''}`}
               >
-                {l.label} <span className="text-xl text-accent">↗</span>
+                {l.label} <span className="text-accent text-xl">↗</span>
               </a>
             ))}
           </div>

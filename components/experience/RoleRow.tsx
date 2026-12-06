@@ -2,29 +2,39 @@ import type { Role } from '@/content/experience'
 
 function Tag({ children, strong }: { children: React.ReactNode; strong: boolean }) {
   return strong ? (
-    <span className="rounded-full bg-accent px-3 py-[3px] text-[13px] font-semibold text-[#111111]">
+    <span className="bg-accent rounded-full px-3 py-[3px] text-[13px] font-semibold text-[#111111]">
       {children}
     </span>
   ) : (
-    <span className="rounded-full border-[1.5px] border-muted px-3 py-[1.5px] text-[13px] font-medium text-ink">
+    <span className="border-muted text-ink rounded-full border-[1.5px] px-3 py-[1.5px] text-[13px] font-medium">
       {children}
     </span>
   )
 }
 
 /** One role. `compact` is the home-page variant (no highlights, narrower date column). */
-export function RoleRow({ role, first, compact = false }: { role: Role; first?: boolean; compact?: boolean }) {
+export function RoleRow({
+  role,
+  first,
+  compact = false,
+}: {
+  role: Role
+  first?: boolean
+  compact?: boolean
+}) {
   const current = role.end === 'Present'
   return (
     <div
       className={`flex flex-wrap gap-x-8 gap-y-2 ${
-        compact ? (first ? 'pb-9' : 'border-t border-line py-9') : 'border-t border-line py-9'
+        compact ? (first ? 'pb-9' : 'border-line border-t py-9') : 'border-line border-t py-9'
       }`}
     >
-      <div className={`${compact ? 'flex-[0_0_130px]' : 'flex-[0_0_150px]'} text-sm font-semibold text-muted`}>
+      <div
+        className={`${compact ? 'flex-[0_0_130px]' : 'flex-[0_0_150px]'} text-muted text-sm font-semibold`}
+      >
         {role.start} –{' '}
         {current ? (
-          <span className="rounded-md bg-accent px-2 py-px font-bold text-[#111111]">Present</span>
+          <span className="bg-accent rounded-md px-2 py-px font-bold text-[#111111]">Present</span>
         ) : (
           role.end
         )}
@@ -38,7 +48,7 @@ export function RoleRow({ role, first, compact = false }: { role: Role; first?: 
         {!compact &&
           role.highlights.map((h, i) => (
             <div key={i} className="flex items-start gap-3">
-              <span className="mt-2.5 size-2 flex-none rounded-[2px] bg-accent" aria-hidden />
+              <span className="bg-accent mt-2.5 size-2 flex-none rounded-[2px]" aria-hidden />
               <span className="text-body">{h}</span>
             </div>
           ))}

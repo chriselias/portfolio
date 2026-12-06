@@ -6,9 +6,9 @@ export function ResultFigures({ results }: { results: ProjectMeta['results'] }) 
       {results.map((r) => (
         <div key={r.label} className="min-w-0 flex-[1_1_160px]">
           <div className="text-[56px] leading-none font-bold tracking-[-0.04em]">
-            <span className="border-b-[6px] border-accent">{r.value}</span>
+            <span className="border-accent border-b-[6px]">{r.value}</span>
           </div>
-          <div className="mt-3 text-base text-body">{r.label}</div>
+          <div className="text-body mt-3 text-base">{r.label}</div>
         </div>
       ))}
     </div>

@@ -33,7 +33,9 @@ it('uses the given topic', () => {
 
 it('escapes quotes in titles', () => {
   createArticle({ title: 'The "Right" Way', root: tmp, today: '2026-12-06' })
-  expect(getArticle('the-right-way', { root: tmp, includeDrafts: true })!.title).toBe('The "Right" Way')
+  expect(getArticle('the-right-way', { root: tmp, includeDrafts: true })!.title).toBe(
+    'The "Right" Way',
+  )
 })
 
 it('refuses to overwrite an existing article', () => {

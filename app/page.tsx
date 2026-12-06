@@ -17,27 +17,30 @@ export default function Home() {
     <>
       <Container id="top" className="pt-16 pb-20 sm:pt-[88px] sm:pb-24">
         {experience.openToWork && (
-          <div className="inline-flex items-center gap-2.5 rounded-full border-[1.5px] border-ink py-[7px] pr-4 pl-3 text-sm font-semibold">
-            <span className="inline-block size-3 rounded-full border-[1.5px] border-ink bg-accent" />
+          <div className="border-ink inline-flex items-center gap-2.5 rounded-full border-[1.5px] py-[7px] pr-4 pl-3 text-sm font-semibold">
+            <span className="border-ink bg-accent inline-block size-3 rounded-full border-[1.5px]" />
             Open to new opportunities
           </div>
         )}
         <h1 className="mt-8 max-w-[960px] text-[46px] leading-[1.02] font-bold tracking-[-0.045em] sm:text-[88px] sm:leading-[0.98]">
           Chris Elias builds software and{' '}
-          <span className="rounded-[10px] bg-accent px-3 text-[#111111]">leads</span> the teams
+          <span className="bg-accent rounded-[10px] px-3 text-[#111111]">leads</span> the teams
           behind it.
         </h1>
-        <p className="mt-8 max-w-[660px] text-[21px] text-body">
+        <p className="text-body mt-8 max-w-[660px] text-[21px]">
           Senior Director of Engineering at [Company]. I write about React, engineering craft and
           leadership.
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-3.5">
-          <Link href="/experience" className="rounded-full bg-ink px-7 py-[15px] font-semibold text-bg">
+          <Link
+            href="/experience"
+            className="bg-ink text-bg rounded-full px-7 py-[15px] font-semibold"
+          >
             View résumé
           </Link>
           <Link
             href="/writing"
-            className="rounded-full border-2 border-ink px-[26px] py-[13px] font-semibold text-ink"
+            className="border-ink text-ink rounded-full border-2 px-[26px] py-[13px] font-semibold"
           >
             Read my writing
           </Link>
@@ -52,7 +55,7 @@ export default function Home() {
       </Container>
 
       <SectionRow id="about" label="About">
-        <div className="flex max-w-[680px] flex-col gap-5 text-[19px] text-body">
+        <div className="text-body flex max-w-[680px] flex-col gap-5 text-[19px]">
           <p>[Paragraph one: what you do and what you care about, in a conversational voice.]</p>
           <p>
             I&apos;m a Senior Director of Engineering at [Company], where [one sentence on your
@@ -68,7 +71,10 @@ export default function Home() {
             <RoleRow key={`${r.company}-${r.title}-${i}`} role={r} first={i === 0} compact />
           ))}
           <div className="mt-10">
-            <Link href="/experience" className="border-b-[3px] border-accent pb-0.5 font-semibold text-ink">
+            <Link
+              href="/experience"
+              className="border-accent text-ink border-b-[3px] pb-0.5 font-semibold"
+            >
               View full résumé →
             </Link>
           </div>
@@ -79,11 +85,11 @@ export default function Home() {
         <Suspense fallback={<TopicFilterFallback posts={posts} limit={LATEST} />}>
           <TopicFilter posts={posts} limit={LATEST} />
         </Suspense>
-        <div className="flex flex-wrap items-center gap-6 border-t border-line pt-6 font-semibold">
-          <Link href="/writing" className="border-b-[3px] border-accent pb-0.5 text-ink">
+        <div className="border-line flex flex-wrap items-center gap-6 border-t pt-6 font-semibold">
+          <Link href="/writing" className="border-accent text-ink border-b-[3px] pb-0.5">
             All writing →
           </Link>
-          <a href="/rss.xml" className="font-medium text-muted">
+          <a href="/rss.xml" className="text-muted font-medium">
             RSS
           </a>
         </div>
@@ -95,25 +101,25 @@ export default function Home() {
             <Link
               key={p.slug}
               href={`/projects/${p.slug}`}
-              className={`flex flex-wrap justify-between gap-x-6 gap-y-2 text-ink ${
-                i === 0 ? 'pb-7' : 'border-t border-line py-7'
+              className={`text-ink flex flex-wrap justify-between gap-x-6 gap-y-2 ${
+                i === 0 ? 'pb-7' : 'border-line border-t py-7'
               }`}
             >
               <span className="min-w-0 flex-[1_1_380px]">
                 <span className="block text-xl font-semibold tracking-[-0.01em]">{p.title}</span>
-                <span className="mt-1 block text-body">{p.summary}</span>
-                <span className="mt-2 block text-[13px] text-muted">
+                <span className="text-body mt-1 block">{p.summary}</span>
+                <span className="text-muted mt-2 block text-[13px]">
                   {[...p.stack, p.year].join(' · ')}
                 </span>
               </span>
               {p.featured && (
-                <span className="self-start rounded-full bg-accent px-3 py-[3px] text-sm font-bold text-[#111111]">
+                <span className="bg-accent self-start rounded-full px-3 py-[3px] text-sm font-bold text-[#111111]">
                   Featured
                 </span>
               )}
             </Link>
           ))}
-          <Link href="/projects" className="border-t border-line pt-7 font-semibold text-ink">
+          <Link href="/projects" className="border-line text-ink border-t pt-7 font-semibold">
             All projects →
           </Link>
         </div>

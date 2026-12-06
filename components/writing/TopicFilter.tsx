@@ -31,8 +31,8 @@ export function TopicFilter({ posts, limit }: { posts: ArticleMeta[]; limit?: nu
             type="button"
             aria-pressed={chip === active}
             onClick={() => pick(chip)}
-            className={`min-h-11 rounded-full border-[1.5px] border-ink px-[18px] py-2 text-sm font-semibold ${
-              chip === active ? 'bg-ink text-bg' : 'bg-transparent text-ink'
+            className={`border-ink min-h-11 rounded-full border-[1.5px] px-[18px] py-2 text-sm font-semibold ${
+              chip === active ? 'bg-ink text-bg' : 'text-ink bg-transparent'
             }`}
           >
             {chip}
@@ -44,7 +44,7 @@ export function TopicFilter({ posts, limit }: { posts: ArticleMeta[]; limit?: nu
           <PostRow key={p.slug} post={p} latest={p.slug === posts[0]?.slug} />
         ))}
         {shown.length === 0 && (
-          <p className="border-t border-line py-[22px] text-muted">Nothing here yet.</p>
+          <p className="border-line text-muted border-t py-[22px]">Nothing here yet.</p>
         )}
       </div>
     </>

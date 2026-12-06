@@ -41,7 +41,7 @@ function RailItem({ label, children }: { label: string; children: React.ReactNod
   return (
     <div>
       <div className="text-[12px] font-bold tracking-[0.08em] uppercase">{label}</div>
-      <div className="font-semibold text-ink">{children}</div>
+      <div className="text-ink font-semibold">{children}</div>
     </div>
   )
 }
@@ -57,27 +57,27 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <article>
       <Container className="pt-12 pb-14">
-        <Link href="/writing" className="border-b-2 border-ink pb-px font-semibold text-ink">
+        <Link href="/writing" className="border-ink text-ink border-b-2 pb-px font-semibold">
           ← All writing
         </Link>
-        <div className="mt-8 flex flex-wrap items-center gap-2.5 text-sm text-muted">
+        <div className="text-muted mt-8 flex flex-wrap items-center gap-2.5 text-sm">
           <TopicPill topic={post.topic} />
           <span>{formatDate(post.date)}</span>
           <span>·</span>
           <span>{post.readMinutes} min read</span>
-          {post.draft && <span className="font-bold text-ink">· Draft</span>}
+          {post.draft && <span className="text-ink font-bold">· Draft</span>}
         </div>
         <h1 className="mt-5 max-w-[900px] text-[44px] leading-[1.04] font-bold tracking-[-0.04em] sm:text-[64px] sm:leading-[1.02]">
           {post.title}
         </h1>
         {post.description && (
-          <p className="mt-6 max-w-[720px] text-[22px] text-muted">{post.description}</p>
+          <p className="text-muted mt-6 max-w-[720px] text-[22px]">{post.description}</p>
         )}
       </Container>
 
-      <div className="border-t-[1.5px] border-line">
+      <div className="border-line border-t-[1.5px]">
         <Container className="flex flex-wrap gap-x-12 gap-y-8 pt-16 pb-[72px]">
-          <aside className="flex flex-[0_0_100%] flex-col gap-5 text-sm text-muted sm:flex-[0_0_200px]">
+          <aside className="text-muted flex flex-[0_0_100%] flex-col gap-5 text-sm sm:flex-[0_0_200px]">
             <RailItem label="Published">{formatDate(post.date)}</RailItem>
             <RailItem label="Topic">{post.topic}</RailItem>
             {links.length > 0 && (
@@ -92,7 +92,7 @@ export default async function ArticlePage({ params }: Props) {
               </RailItem>
             )}
           </aside>
-          <div className="min-w-0 max-w-[700px] flex-[1_1_480px]">
+          <div className="max-w-[700px] min-w-0 flex-[1_1_480px]">
             <Body />
             <CrossPostCard links={links} />
             <AuthorBlock />
@@ -101,7 +101,7 @@ export default async function ArticlePage({ params }: Props) {
       </div>
 
       {related.length > 0 && (
-        <div className="border-t-[1.5px] border-line">
+        <div className="border-line border-t-[1.5px]">
           <Container className="flex flex-wrap gap-x-12 gap-y-6 pt-16 pb-[72px]">
             <SectionLabel>Keep reading</SectionLabel>
             <div className="flex min-w-0 flex-[1_1_560px] flex-col">

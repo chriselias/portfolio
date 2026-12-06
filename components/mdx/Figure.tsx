@@ -26,7 +26,7 @@ export function Figure({
   return (
     <figure className="my-10">
       {image}
-      {caption && <figcaption className="mt-3 text-sm text-muted">{caption}</figcaption>}
+      {caption && <figcaption className="text-muted mt-3 text-sm">{caption}</figcaption>}
     </figure>
   )
 }

@@ -17,11 +17,10 @@ export default function ProjectsPage() {
       <Container className="pt-16 pb-16">
         <SectionLabel>Projects</SectionLabel>
         <h1 className="mt-5 max-w-[900px] text-[46px] leading-[1.02] font-bold tracking-[-0.045em] sm:text-[72px] sm:leading-none">
-          Things I have{' '}
-          <span className="rounded-[10px] bg-accent px-3 text-[#111111]">built</span>, and what
-          they taught me.
+          Things I have <span className="bg-accent rounded-[10px] px-3 text-[#111111]">built</span>,
+          and what they taught me.
         </h1>
-        <p className="mt-6 max-w-[660px] text-[21px] text-body">
+        <p className="text-body mt-6 max-w-[660px] text-[21px]">
           [One or two sentences on the kind of work you build and how you choose it.] Each project
           has a write-up covering the problem, the approach and what I would do differently.
         </p>
@@ -31,10 +30,13 @@ export default function ProjectsPage() {
           {projects.map((p, i) => (
             <ProjectCard key={p.slug} project={p} first={i === 0} />
           ))}
-          {projects.length === 0 && <p className="py-9 text-muted">Write-ups coming soon.</p>}
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-7 text-muted">
+          {projects.length === 0 && <p className="text-muted py-9">Write-ups coming soon.</p>}
+          <div className="border-line text-muted flex flex-wrap items-center gap-x-6 gap-y-3 border-t pt-7">
             <span>More code on GitHub.</span>
-            <a href={site.social.github} className="border-b-[3px] border-accent pb-0.5 font-semibold text-ink">
+            <a
+              href={site.social.github}
+              className="border-accent text-ink border-b-[3px] pb-0.5 font-semibold"
+            >
               View GitHub ↗
             </a>
           </div>

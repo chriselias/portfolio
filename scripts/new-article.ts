@@ -24,7 +24,12 @@ export function createArticle(opts: {
   root?: string
   today?: string
 }): string {
-  const { title, topic = 'Tech', root = path.join(process.cwd(), 'content'), today = todayIso() } = opts
+  const {
+    title,
+    topic = 'Tech',
+    root = path.join(process.cwd(), 'content'),
+    today = todayIso(),
+  } = opts
   const slug = slugify(title)
   if (!slug) throw new Error('Title must contain letters or numbers')
   const dir = path.join(root, 'writing', slug)
