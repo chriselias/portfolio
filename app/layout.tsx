@@ -1,3 +1,4 @@
+import { GoogleAnalytics } from '@next/third-parties/google'
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import { Footer } from '@/components/site/Footer'
@@ -12,7 +13,19 @@ const inter = Inter({
   variable: '--font-inter',
 })
 
+const gaId = process.env.NEXT_PUBLIC_GA_ID
+
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  alternates: { types: { 'application/rss+xml': '/rss.xml' } },
+  icons: {
+    icon: [
+      { url: '/static/favicons/favicon-32x32.png', sizes: '32x32' },
+      { url: '/static/favicons/favicon-16x16.png', sizes: '16x16' },
+    ],
+    apple: '/static/favicons/apple-touch-icon.png',
+  },
+  manifest: '/static/favicons/site.webmanifest',
   title: { default: site.title, template: `%s · ${site.name}` },
   description: site.description,
 }
@@ -27,6 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
         </ThemeProvider>
       </body>
+      {gaId && <GoogleAnalytics gaId={gaId} />}
     </html>
   )
 }
