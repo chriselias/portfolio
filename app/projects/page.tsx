@@ -1,0 +1,39 @@
+import type { Metadata } from 'next'
+import { ProjectCard } from '@/components/projects/ProjectCard'
+import { PageIntro } from '@/components/site/PageIntro'
+import { profile } from '@/content/profile'
+import { Container } from '@/components/site/Container'
+import { SectionLabel, SectionRow } from '@/components/site/SectionRow'
+import { getProjects } from '@/lib/content'
+import { site } from '@/lib/site'
+
+export const metadata: Metadata = {
+  title: 'Projects',
+  description: 'Things Chris Elias has built, and what they taught him.',
+}
+
+export default function ProjectsPage() {
+  const projects = getProjects()
+  return (
+    <>
+      <PageIntro copy={profile.intros.projects} />
+      <SectionRow label="All projects" className="pt-14 pb-20">
+        <div className="-mt-9 flex flex-col">
+          {projects.map((p, i) => (
+            <ProjectCard key={p.slug} project={p} first={i === 0} />
+          ))}
+          {projects.length === 0 && <p className="text-muted py-9">Write-ups coming soon.</p>}
+          <div className="border-line text-muted flex flex-wrap items-center gap-x-6 gap-y-3 border-t pt-7">
+            <span>More code on GitHub.</span>
+            <a
+              href={site.social.github}
+              className="border-accent text-ink border-b-[3px] pb-0.5 font-semibold"
+            >
+              View GitHub ↗
+            </a>
+          </div>
+        </div>
+      </SectionRow>
+    </>
+  )
+}

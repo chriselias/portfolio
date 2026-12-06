@@ -16,7 +16,7 @@ public/sitemap.xml
 
 # production
 /build
-*.xml
+/public/*.xml
 # rss feed
 /public/feed.xml 
 
@@ -34,3 +34,13 @@ yarn-error.log*
 .env.development.local
 .env.test.local
 .env.production.local
+# superpowers workspaces
+/.superpowers
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# env files can hold secrets; only the example is committed
+.env
+.env*.local
+!.env.example
