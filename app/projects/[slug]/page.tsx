@@ -49,7 +49,7 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <article>
-      <Container className="pt-12 pb-14">
+      <Container className="enter-stagger pt-12 pb-14">
         <Link href="/projects" className="border-ink text-ink border-b-2 pb-px font-semibold">
           ← All projects
         </Link>
@@ -72,8 +72,8 @@ export default async function ProjectPage({ params }: Props) {
                 href={project.links[k]}
                 className={
                   i === 0
-                    ? 'bg-ink text-bg rounded-full px-[26px] py-3.5 font-semibold'
-                    : 'border-ink text-ink rounded-full border-2 px-6 py-3 font-semibold'
+                    ? 'lift bg-ink text-bg rounded-full px-[26px] py-3.5 font-semibold'
+                    : 'lift border-ink text-ink rounded-full border-2 px-6 py-3 font-semibold'
                 }
               >
                 {linkLabels[k]}

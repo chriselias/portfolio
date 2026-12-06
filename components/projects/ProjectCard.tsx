@@ -5,7 +5,7 @@ export function ProjectCard({ project, first = false }: { project: ProjectMeta; 
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className={`text-ink flex flex-wrap gap-x-8 gap-y-2 py-9 ${
+      className={`group text-ink flex flex-wrap gap-x-8 gap-y-2 py-9 ${
         first ? 'border-ink border-t-2' : 'border-line border-t'
       }`}
     >
@@ -25,7 +25,10 @@ export function ProjectCard({ project, first = false }: { project: ProjectMeta; 
         <span className="text-muted text-sm">{project.stack.join(' · ')}</span>
       </span>
       <span className="border-accent self-start border-b-[3px] pb-px font-semibold">
-        Read write-up →
+        Read write-up{' '}
+        <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
+          →
+        </span>
       </span>
     </Link>
   )

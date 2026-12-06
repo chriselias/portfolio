@@ -14,11 +14,14 @@ export function Footer() {
               <a
                 key={l.label}
                 href={l.href}
-                className={`flex items-baseline justify-between gap-4 text-[30px] leading-[1.1] font-bold tracking-[-0.03em] text-white sm:text-[40px] ${
+                className={`group flex items-baseline justify-between gap-4 text-[30px] leading-[1.1] font-bold tracking-[-0.03em] text-white sm:text-[40px] ${
                   i === 0 ? 'pb-[22px]' : 'border-t border-[#444444] py-[22px]'
                 } ${i === elsewhere.length - 1 ? 'pb-0' : ''}`}
               >
-                {l.label} <span className="text-accent text-xl">↗</span>
+                {l.label}{' '}
+                <span className="text-accent text-xl transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  ↗
+                </span>
               </a>
             ))}
           </div>

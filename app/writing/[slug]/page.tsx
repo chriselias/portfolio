@@ -56,7 +56,7 @@ export default async function ArticlePage({ params }: Props) {
 
   return (
     <article>
-      <Container className="pt-12 pb-14">
+      <Container className="enter-stagger pt-12 pb-14">
         <Link href="/writing" className="border-ink text-ink border-b-2 pb-px font-semibold">
           ← All writing
         </Link>

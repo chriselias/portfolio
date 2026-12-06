@@ -14,8 +14,8 @@ export function CrossPostCard({ links }: { links: { label: string; href: string 
             href={l.href}
             className={
               i === 0
-                ? 'bg-ink text-bg rounded-full px-[18px] py-[11px] text-sm font-semibold'
-                : 'border-ink text-ink rounded-full border-2 px-4 py-[9px] text-sm font-semibold'
+                ? 'lift bg-ink text-bg rounded-full px-[18px] py-[11px] text-sm font-semibold'
+                : 'lift border-ink text-ink rounded-full border-2 px-4 py-[9px] text-sm font-semibold'
             }
           >
             {l.label === 'LinkedIn' ? 'Discuss on LinkedIn ↗' : `Read on ${l.label} ↗`}

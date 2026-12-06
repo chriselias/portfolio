@@ -14,11 +14,10 @@ export default function WritingPage() {
   const posts = getArticles()
   return (
     <>
-      <Container className="pt-16 pb-16">
+      <Container className="enter-stagger pt-16 pb-16">
         <SectionLabel>Writing</SectionLabel>
         <h1 className="mt-5 max-w-[900px] text-[46px] leading-[1.02] font-bold tracking-[-0.045em] sm:text-[72px] sm:leading-none">
-          Notes on <span className="bg-accent rounded-[10px] px-3 text-[#111111]">tech</span> and
-          leadership.
+          Notes on <span className="mark rounded-[10px] px-3">tech</span> and leadership.
         </h1>
         <p className="text-body mt-6 max-w-[660px] text-[21px]">
           Articles on React, engineering craft and leading teams. Everything is published here

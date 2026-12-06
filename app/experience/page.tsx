@@ -14,25 +14,25 @@ export default function ExperiencePage() {
   const { headline, resumePdf, roles, skills, education, openToWork } = experience
   return (
     <>
-      <Container className="pt-16 pb-16">
+      <Container className="enter-stagger pt-16 pb-16">
         <SectionLabel>Experience</SectionLabel>
         <h1 className="mt-5 max-w-[900px] text-[46px] leading-[1.02] font-bold tracking-[-0.045em] sm:text-[72px] sm:leading-none">
           {headline.years} years building software and{' '}
-          <span className="bg-accent rounded-[10px] px-3 text-[#111111]">leading</span> teams.
+          <span className="mark rounded-[10px] px-3">leading</span> teams.
         </h1>
         <p className="text-body mt-6 max-w-[660px] text-[21px]">{headline.blurb}</p>
         <div className="mt-8 flex flex-wrap items-center gap-3.5">
           {resumePdf && (
             <a
               href={resumePdf}
-              className="bg-ink text-bg rounded-full px-7 py-[15px] font-semibold"
+              className="lift bg-ink text-bg rounded-full px-7 py-[15px] font-semibold"
             >
               Download résumé (PDF)
             </a>
           )}
           <a
             href={site.social.linkedin}
-            className="border-ink text-ink rounded-full border-2 px-[26px] py-[13px] font-semibold"
+            className="lift border-ink text-ink rounded-full border-2 px-[26px] py-[13px] font-semibold"
           >
             View LinkedIn ↗
           </a>
@@ -88,7 +88,7 @@ export default function ExperiencePage() {
             </div>
             <a
               href={`mailto:${site.email}`}
-              className="bg-ink text-bg rounded-full px-7 py-[15px] font-semibold"
+              className="lift bg-ink text-bg rounded-full px-7 py-[15px] font-semibold"
             >
               Email me ↗
             </a>

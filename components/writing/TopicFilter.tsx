@@ -32,7 +32,7 @@ export function TopicFilter({ posts, limit }: { posts: ArticleMeta[]; limit?: nu
             type="button"
             aria-pressed={chip === active}
             onClick={() => pick(chip)}
-            className={`border-ink min-h-11 rounded-full border-[1.5px] px-[18px] py-2 text-sm font-semibold ${
+            className={`lift border-ink min-h-11 rounded-full border-[1.5px] px-[18px] py-2 text-sm font-semibold ${
               chip === active ? 'bg-ink text-bg' : 'text-ink bg-transparent'
             }`}
           >

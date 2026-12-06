@@ -22,7 +22,7 @@ export function SectionRow({
 }) {
   return (
     <section id={id} className="border-line border-t-[1.5px]">
-      <Container className={`flex flex-wrap gap-x-12 gap-y-6 ${className}`}>
+      <Container className={`reveal flex flex-wrap gap-x-12 gap-y-6 ${className}`}>
         <SectionLabel>{label}</SectionLabel>
         <div className="min-w-0 flex-[1_1_480px]">{children}</div>
       </Container>

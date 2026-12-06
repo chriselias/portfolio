@@ -8,10 +8,10 @@ export function PostRow({ post, latest = false }: { post: ArticleMeta; latest?: 
   return (
     <Link
       href={`/writing/${post.slug}`}
-      className="border-line text-ink flex flex-wrap items-baseline gap-x-6 gap-y-1.5 border-t py-[22px]"
+      className="group border-line text-ink flex flex-wrap items-baseline gap-x-6 gap-y-1.5 border-t py-[22px]"
     >
       <span className="text-muted flex-[0_0_90px] text-sm">{formatDate(post.date, 'short')}</span>
-      <span className="min-w-0 flex-[1_1_300px]">
+      <span className="min-w-0 flex-[1_1_300px] transition-transform duration-300 group-hover:translate-x-1">
         <span className="block text-xl leading-[1.3] font-semibold tracking-[-0.01em]">
           {post.title}
         </span>

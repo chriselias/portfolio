@@ -44,3 +44,99 @@
     cursor: pointer;
   }
 }
+
+/* ---------- Motion ---------- */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Marker sweep behind a highlighted word; text turns dark as the lime arrives. */
+@keyframes sweep {
+  from {
+    background-size: 0% 100%;
+    color: var(--ink);
+  }
+  45% {
+    color: var(--ink);
+  }
+  to {
+    background-size: 100% 100%;
+    color: #111111;
+  }
+}
+
+@layer components {
+  /* Page header: children fade up one after another. */
+  .enter-stagger > * {
+    animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .enter-stagger > :nth-child(2) {
+    animation-delay: 70ms;
+  }
+  .enter-stagger > :nth-child(3) {
+    animation-delay: 140ms;
+  }
+  .enter-stagger > :nth-child(4) {
+    animation-delay: 210ms;
+  }
+  .enter-stagger > :nth-child(5) {
+    animation-delay: 280ms;
+  }
+  .enter-stagger > :nth-child(n + 6) {
+    animation-delay: 350ms;
+  }
+
+  .mark {
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    color: #111111;
+    animation: sweep 0.75s cubic-bezier(0.65, 0, 0.35, 1) 0.45s both;
+  }
+
+  .lift {
+    transition: transform 0.2s ease;
+  }
+  .lift:hover {
+    transform: translateY(-2px);
+  }
+  .lift:active {
+    transform: translateY(0);
+  }
+
+  /* Sections fade up as they scroll into view (scroll-driven, no JS).
+     Browsers without support simply show the content. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 220px;
+    }
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter-stagger > *,
+  .mark,
+  .reveal {
+    animation: none !important;
+  }
+  .lift,
+  .lift:hover {
+    transition: none;
+    transform: none;
+  }
+}

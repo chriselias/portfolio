@@ -15,7 +15,7 @@ export default function Home() {
   const projects = getProjects().slice(0, 2)
   return (
     <>
-      <Container id="top" className="pt-16 pb-20 sm:pt-[88px] sm:pb-24">
+      <Container id="top" className="enter-stagger pt-16 pb-20 sm:pt-[88px] sm:pb-24">
         {experience.openToWork && (
           <div className="border-ink inline-flex items-center gap-2.5 rounded-full border-[1.5px] py-[7px] pr-4 pl-3 text-sm font-semibold">
             <span className="border-ink bg-accent inline-block size-3 rounded-full border-[1.5px]" />
@@ -23,9 +23,8 @@ export default function Home() {
           </div>
         )}
         <h1 className="mt-8 max-w-[960px] text-[46px] leading-[1.02] font-bold tracking-[-0.045em] sm:text-[88px] sm:leading-[0.98]">
-          Chris Elias builds software and{' '}
-          <span className="bg-accent rounded-[10px] px-3 text-[#111111]">leads</span> the teams
-          behind it.
+          Chris Elias builds software and <span className="mark rounded-[10px] px-3">leads</span>{' '}
+          the teams behind it.
         </h1>
         <p className="text-body mt-8 max-w-[660px] text-[21px]">
           Senior Director of Engineering at [Company]. I write about React, engineering craft and
@@ -34,13 +33,13 @@ export default function Home() {
         <div className="mt-10 flex flex-wrap items-center gap-3.5">
           <Link
             href="/experience"
-            className="bg-ink text-bg rounded-full px-7 py-[15px] font-semibold"
+            className="lift bg-ink text-bg rounded-full px-7 py-[15px] font-semibold"
           >
             View résumé
           </Link>
           <Link
             href="/writing"
-            className="border-ink text-ink rounded-full border-2 px-[26px] py-[13px] font-semibold"
+            className="lift border-ink text-ink rounded-full border-2 px-[26px] py-[13px] font-semibold"
           >
             Read my writing
           </Link>
@@ -105,7 +104,7 @@ export default function Home() {
                 i === 0 ? 'pb-7' : 'border-line border-t py-7'
               }`}
             >
-              <span className="min-w-0 flex-[1_1_380px]">
+              <span className="min-w-0 flex-[1_1_380px] transition-transform duration-300 group-hover:translate-x-1">
                 <span className="block text-xl font-semibold tracking-[-0.01em]">{p.title}</span>
                 <span className="text-body mt-1 block">{p.summary}</span>
                 <span className="text-muted mt-2 block text-[13px]">

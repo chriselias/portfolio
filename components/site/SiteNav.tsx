@@ -33,7 +33,7 @@ export function SiteNav() {
           <ThemeToggle />
           <Link
             href="/experience"
-            className="bg-ink text-bg rounded-full px-5 py-2.5 font-semibold"
+            className="lift bg-ink text-bg rounded-full px-5 py-2.5 font-semibold"
           >
             Résumé
           </Link>
