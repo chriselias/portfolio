@@ -1,16 +1,16 @@
+import { profile } from '@/content/profile'
+
+const headline = profile.home.headline
+
+/** Site-level settings. Personal details come from content/profile.ts. */
 export const site = {
   url: 'https://chriselias.com',
-  name: 'Chris Elias',
-  title: 'Chris Elias',
-  description:
-    'Chris Elias builds software and leads the teams behind it. Writing on React, engineering craft and leadership.',
-  role: 'Senior Director of Engineering at [Company]',
-  email: 'chris@chriselias.com',
-  social: {
-    linkedin: 'https://www.linkedin.com/in/chriselias',
-    medium: 'https://medium.com/@chriselias',
-    github: 'https://github.com/chriselias',
-  },
+  name: profile.name,
+  title: profile.name,
+  description: `${headline.before} ${headline.highlight} ${headline.after} Writing on ${profile.writesAbout}.`,
+  role: profile.role,
+  email: profile.email,
+  social: profile.social,
 } as const
 
 export const elsewhere = [

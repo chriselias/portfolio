@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
+import { PageIntro } from '@/components/site/PageIntro'
+import { profile } from '@/content/profile'
 import { Container } from '@/components/site/Container'
 import { SectionLabel, SectionRow } from '@/components/site/SectionRow'
 import { TopicFilter, TopicFilterFallback } from '@/components/writing/TopicFilter'
@@ -14,21 +16,13 @@ export default function WritingPage() {
   const posts = getArticles()
   return (
     <>
-      <Container className="enter-stagger pt-16 pb-16">
-        <SectionLabel>Writing</SectionLabel>
-        <h1 className="mt-5 max-w-[900px] text-[46px] leading-[1.02] font-bold tracking-[-0.045em] sm:text-[72px] sm:leading-none">
-          Notes on <span className="mark rounded-[10px] px-3">tech</span> and leadership.
-        </h1>
-        <p className="text-body mt-6 max-w-[660px] text-[21px]">
-          Articles on React, engineering craft and leading teams. Everything is published here
-          first.
-        </p>
+      <PageIntro copy={profile.intros.writing}>
         <div className="mt-7 flex flex-wrap gap-5 font-semibold">
           <a href="/rss.xml" className="border-accent text-ink border-b-[3px] pb-0.5">
             RSS
           </a>
         </div>
-      </Container>
+      </PageIntro>
       <SectionRow label="All posts" className="pt-14 pb-20">
         <Suspense fallback={<TopicFilterFallback posts={posts} />}>
           <TopicFilter posts={posts} />

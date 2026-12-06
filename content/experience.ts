@@ -2,6 +2,8 @@
  * Résumé data for /experience and the home page.
  * PLACEHOLDERS: replace with real history from the "Chris Elias Resume (2026 rewrite)" doc.
  */
+import { profile } from './profile'
+
 export type Role = {
   company: string
   title: string
@@ -14,27 +16,20 @@ export type Role = {
 }
 
 export type Experience = {
-  headline: { years: string; blurb: string }
   /** Path under /public, e.g. '/chris-elias-resume.pdf'. Buttons hide when unset. */
   resumePdf?: string
-  openToWork: boolean
   roles: Role[]
   skills: { group: string; items: string[] }[]
   education: { title: string; year: string }[]
 }
 
 export const experience: Experience = {
-  headline: {
-    years: '[X]',
-    blurb:
-      'Senior Director of Engineering at [Company]. [One sentence on the kind of work and teams you are looking for next.]',
-  },
   resumePdf: undefined,
-  openToWork: true,
   roles: [
     {
-      company: '[Company]',
-      title: 'Senior Director of Engineering',
+      // Current role: title and company come from content/profile.ts.
+      company: profile.company,
+      title: profile.title,
       start: '[Year]',
       end: 'Present',
       city: '[City]',

@@ -4,7 +4,10 @@ import { RoleRow } from '@/components/experience/RoleRow'
 import { Container } from '@/components/site/Container'
 import { SectionRow } from '@/components/site/SectionRow'
 import { TopicFilter, TopicFilterFallback } from '@/components/writing/TopicFilter'
+import About from '@/content/about.mdx'
 import { experience } from '@/content/experience'
+import { profile } from '@/content/profile'
+import { HeadlineText } from '@/components/site/Headline'
 import { getArticles, getProjects } from '@/lib/content'
 import { elsewhere } from '@/lib/site'
 
@@ -16,20 +19,16 @@ export default function Home() {
   return (
     <>
       <Container id="top" className="enter-stagger pt-16 pb-20 sm:pt-[88px] sm:pb-24">
-        {experience.openToWork && (
+        {profile.openToWork && (
           <div className="border-ink inline-flex items-center gap-2.5 rounded-full border-[1.5px] py-[7px] pr-4 pl-3 text-sm font-semibold">
             <span className="border-ink bg-accent inline-block size-3 rounded-full border-[1.5px]" />
             Open to new opportunities
           </div>
         )}
         <h1 className="mt-8 max-w-[960px] text-[46px] leading-[1.02] font-bold tracking-[-0.045em] sm:text-[88px] sm:leading-[0.98]">
-          Chris Elias builds software and <span className="mark rounded-[10px] px-3">leads</span>{' '}
-          the teams behind it.
+          <HeadlineText headline={profile.home.headline} />
         </h1>
-        <p className="text-body mt-8 max-w-[660px] text-[21px]">
-          Senior Director of Engineering at [Company]. I write about React, engineering craft and
-          leadership.
-        </p>
+        <p className="text-body mt-8 max-w-[660px] text-[21px]">{profile.home.intro}</p>
         <div className="mt-10 flex flex-wrap items-center gap-3.5">
           <Link
             href="/experience"
@@ -55,12 +54,7 @@ export default function Home() {
 
       <SectionRow id="about" label="About">
         <div className="text-body flex max-w-[680px] flex-col gap-5 text-[19px]">
-          <p>[Paragraph one: what you do and what you care about, in a conversational voice.]</p>
-          <p>
-            I&apos;m a Senior Director of Engineering at [Company], where [one sentence on your
-            focus and team].
-          </p>
-          <p>[Paragraph three: a personal note. What you do away from the keyboard.]</p>
+          <About />
         </div>
       </SectionRow>
 
