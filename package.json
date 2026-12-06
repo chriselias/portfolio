@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "eslint .",
     "test": "vitest run",
-    "new:article": "tsx scripts/new-article.ts"
+    "new:article": "tsx scripts/new-article.ts",
+    "icons": "node scripts/generate-icons.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
@@ -42,6 +43,7 @@
     "eslint-config-next": "^16.5.0",
     "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",

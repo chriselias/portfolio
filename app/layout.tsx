@@ -18,14 +18,6 @@ const gaId = process.env.NEXT_PUBLIC_GA_ID
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   alternates: { types: { 'application/rss+xml': '/rss.xml' } },
-  icons: {
-    icon: [
-      { url: '/static/favicons/favicon-32x32.png', sizes: '32x32' },
-      { url: '/static/favicons/favicon-16x16.png', sizes: '16x16' },
-    ],
-    apple: '/static/favicons/apple-touch-icon.png',
-  },
-  manifest: '/static/favicons/site.webmanifest',
   title: { default: site.title, template: `%s · ${site.name}` },
   description: site.description,
 }
