@@ -1,9 +1,12 @@
 import createMDX from '@next/mdx'
 import type { NextConfig } from 'next'
 
+// React dev tooling needs eval(); production never does.
+const devEval = process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''
+
 const ContentSecurityPolicy = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
+  `script-src 'self' 'unsafe-inline'${devEval} https://www.googletagmanager.com`,
   "style-src 'self' 'unsafe-inline'",
   'img-src * blob: data:',
   "font-src 'self'",

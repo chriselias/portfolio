@@ -31,3 +31,16 @@
   --color-accent: var(--accent);
   --font-sans: var(--font-inter), system-ui, sans-serif;
 }
+
+@layer base {
+  a {
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  button {
+    cursor: pointer;
+  }
+}
