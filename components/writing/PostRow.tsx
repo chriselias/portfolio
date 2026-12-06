@@ -2,21 +2,31 @@ import Link from 'next/link'
 import { formatDate } from '@/lib/content/format'
 import { crossPostLinks } from '@/lib/content/links'
 import type { ArticleMeta } from '@/lib/content/schema'
+import { topicHref } from '@/lib/content/topics'
 
+/**
+ * One post in a list. The title link is stretched over the whole row, so a click
+ * anywhere opens the article, while the topic stays its own link on top.
+ */
 export function PostRow({ post, latest = false }: { post: ArticleMeta; latest?: boolean }) {
   const also = crossPostLinks(post)
   return (
-    <Link
-      href={`/writing/${post.slug}`}
-      className="group border-line text-ink flex flex-wrap items-baseline gap-x-6 gap-y-1.5 border-t py-[22px]"
-    >
+    <div className="group border-line text-ink relative flex flex-wrap items-baseline gap-x-6 gap-y-1.5 border-t py-[22px]">
       <span className="text-muted flex-[0_0_90px] text-sm">{formatDate(post.date, 'short')}</span>
       <span className="min-w-0 flex-[1_1_300px] transition-transform duration-300 group-hover:translate-x-1">
-        <span className="block text-xl leading-[1.3] font-semibold tracking-[-0.01em]">
+        <Link
+          href={`/writing/${post.slug}`}
+          className="text-ink block text-xl leading-[1.3] font-semibold tracking-[-0.01em] after:absolute after:inset-0 hover:no-underline"
+        >
           {post.title}
-        </span>
+        </Link>
         <span className="text-muted mt-1 flex flex-wrap items-center gap-2.5 text-sm">
-          {post.topic} · {post.readMinutes} min
+          <span>
+            <Link href={topicHref(post.topic)} className="text-muted hover:text-ink relative z-10">
+              {post.topic}
+            </Link>{' '}
+            · {post.readMinutes} min
+          </span>
           {post.draft && (
             <span className="border-muted rounded-full border px-2.5 text-[12px] font-bold">
               Draft
@@ -34,6 +44,6 @@ export function PostRow({ post, latest = false }: { post: ArticleMeta; latest?: 
           Also on {also.map((l) => l.label).join(' & ')}
         </span>
       )}
-    </Link>
+    </div>
   )
 }

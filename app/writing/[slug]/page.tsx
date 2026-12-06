@@ -7,6 +7,7 @@ import { AuthorBlock } from '@/components/writing/AuthorBlock'
 import { CrossPostCard } from '@/components/writing/CrossPostCard'
 import { PostRow } from '@/components/writing/PostRow'
 import { TopicPill } from '@/components/writing/TopicPill'
+import { topicHref } from '@/lib/content/topics'
 import { crossPostLinks, getArticle, getArticles, getRelated } from '@/lib/content'
 import { formatDate } from '@/lib/content/format'
 import { site } from '@/lib/site'
@@ -61,7 +62,7 @@ export default async function ArticlePage({ params }: Props) {
           ← All writing
         </Link>
         <div className="text-muted mt-8 flex flex-wrap items-center gap-2.5 text-sm">
-          <TopicPill topic={post.topic} />
+          <TopicPill topic={post.topic} link />
           <span>{formatDate(post.date)}</span>
           <span>·</span>
           <span>{post.readMinutes} min read</span>
@@ -79,7 +80,11 @@ export default async function ArticlePage({ params }: Props) {
         <Container className="flex flex-wrap gap-x-12 gap-y-8 pt-16 pb-[72px]">
           <aside className="text-muted flex flex-[0_0_100%] flex-col gap-5 text-sm sm:flex-[0_0_200px]">
             <RailItem label="Published">{formatDate(post.date)}</RailItem>
-            <RailItem label="Topic">{post.topic}</RailItem>
+            <RailItem label="Topic">
+              <Link href={topicHref(post.topic)} className="text-ink">
+                {post.topic}
+              </Link>
+            </RailItem>
             {links.length > 0 && (
               <RailItem label="Also on">
                 <span className="flex flex-col gap-0.5">

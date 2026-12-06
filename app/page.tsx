@@ -75,17 +75,9 @@ export default function Home() {
       </SectionRow>
 
       <SectionRow id="writing" label="Writing">
-        <Suspense fallback={<TopicFilterFallback posts={posts} limit={LATEST} />}>
-          <TopicFilter posts={posts} limit={LATEST} />
+        <Suspense fallback={<TopicFilterFallback posts={posts} limit={LATEST} footer />}>
+          <TopicFilter posts={posts} limit={LATEST} footer />
         </Suspense>
-        <div className="border-line flex flex-wrap items-center gap-6 border-t pt-6 font-semibold">
-          <Link href="/writing" className="border-accent text-ink border-b-[3px] pb-0.5">
-            All writing →
-          </Link>
-          <a href="/rss.xml" className="text-muted font-medium">
-            RSS
-          </a>
-        </div>
       </SectionRow>
 
       <SectionRow id="projects" label="Projects">
