@@ -14,7 +14,7 @@ export class ContentError extends Error {
 
 export type LoadOptions = { root?: string; includeDrafts?: boolean }
 
-/** Drafts are visible everywhere except Vercel production. */
+/** Draft articles and projects are visible everywhere except Vercel production. */
 export function showDrafts(): boolean {
   return process.env.VERCEL_ENV !== 'production'
 }
@@ -61,11 +61,13 @@ function minutes(body: string): number {
 export function getArticles(opts: LoadOptions = {}): ArticleMeta[] {
   const { root = defaultRoot(), includeDrafts = showDrafts() } = opts
   return readEntries(root, 'writing')
-    .map(({ slug, file, data, content }) => ({
-      ...parse(articleSchema, data, file),
-      slug,
-      readMinutes: minutes(content),
-    }))
+    .map(({ slug, file, data, content }) => {
+      const meta = parse(articleSchema, data, file)
+      if (meta.hero && !fs.existsSync(path.join(root, 'writing', slug, meta.hero))) {
+        throw new ContentError(`${file}: hero — file not found: ${meta.hero}`)
+      }
+      return { ...meta, slug, readMinutes: minutes(content) }
+    })
     .filter((a) => includeDrafts || !a.draft)
     .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title))
 }
@@ -85,15 +87,22 @@ export function getRelated(slug: string, count = 3, opts: LoadOptions = {}): Art
 }
 
 export function getProjects(opts: LoadOptions = {}): ProjectMeta[] {
-  const { root = defaultRoot() } = opts
+  const { root = defaultRoot(), includeDrafts = showDrafts() } = opts
   return readEntries(root, 'projects')
     .map(({ slug, file, data }) => ({ ...parse(projectSchema, data, file), slug }))
+    .filter((p) => includeDrafts || !p.draft)
     .sort(
       (a, b) =>
         Number(b.featured) - Number(a.featured) ||
         b.year - a.year ||
         a.title.localeCompare(b.title),
     )
+}
+
+/** Absolute path to an article's hero image, if it has one. Server-only. */
+export function heroPath(article: ArticleMeta, opts: LoadOptions = {}): string | undefined {
+  const { root = defaultRoot() } = opts
+  return article.hero ? path.join(root, 'writing', article.slug, article.hero) : undefined
 }
 
 export function getProject(slug: string, opts: LoadOptions = {}): ProjectMeta | undefined {

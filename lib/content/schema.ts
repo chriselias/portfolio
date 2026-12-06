@@ -16,7 +16,11 @@ export const articleSchema = z
     date: isoDate,
     topic: z.enum(TOPICS),
     draft: z.boolean().default(false),
-    hero: z.string().optional(),
+    /** Social preview image, e.g. ./hero.jpg, in the article's own folder. */
+    hero: z
+      .string()
+      .regex(/^\.\/[\w.-]+\.(jpe?g|png)$/i, 'expected ./<file>.jpg or .png in this folder')
+      .optional(),
     crossPosts: z.object({ medium: z.url().optional(), linkedin: z.url().optional() }).optional(),
     project: z.string().optional(),
   })
@@ -36,6 +40,7 @@ export const projectSchema = z.object({
     .object({ github: z.url().optional(), docs: z.url().optional(), live: z.url().optional() })
     .default({}),
   featured: z.boolean().default(false),
+  draft: z.boolean().default(false),
   article: z.string().optional(),
   results: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
 })

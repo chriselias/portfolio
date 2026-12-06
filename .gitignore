@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# env files can hold secrets; only the example is committed
+.env
+.env*.local
+!.env.example

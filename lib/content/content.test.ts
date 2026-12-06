@@ -13,8 +13,11 @@ import {
   getProjectArticle,
   getProjects,
   getRelated,
+  articleSchema,
   showDrafts,
 } from './index'
+
+const validArticle = { title: 'T', description: 'D', date: '2026-12-01', topic: 'Tech' }
 
 const root = path.join(__dirname, '__fixtures__/good')
 // .DS_Store is gitignored, so create the stray file at runtime.
@@ -67,7 +70,15 @@ describe('articles', () => {
 
 describe('projects', () => {
   it('orders projects featured first, then year desc', () => {
-    expect(getProjects({ root }).map((p) => p.slug)).toEqual(['lib-x', 'app-y'])
+    expect(getProjects({ root, includeDrafts: false }).map((p) => p.slug)).toEqual([
+      'lib-x',
+      'app-y',
+    ])
+  })
+
+  it('hides draft projects unless drafts are included', () => {
+    expect(getProject('wip-z', { root, includeDrafts: false })).toBeUndefined()
+    expect(getProject('wip-z', { root, includeDrafts: true })!.draft).toBe(true)
   })
 
   it('applies defaults for results and featured', () => {
@@ -93,6 +104,19 @@ describe('crossPostLinks', () => {
 })
 
 describe('validation', () => {
+  it('a hero image that is missing throws ContentError', () => {
+    const bad = path.join(__dirname, '__fixtures__/bad-hero')
+    expect(() => getArticles({ root: bad })).toThrowError(/writing\/missing\/index\.mdx.*hero/)
+  })
+
+  it('hero must be a jpg or png in the article folder', () => {
+    expect(articleSchema.safeParse({ ...validArticle, hero: './hero.jpg' }).success).toBe(true)
+    expect(articleSchema.safeParse({ ...validArticle, hero: '../other/hero.jpg' }).success).toBe(
+      false,
+    )
+    expect(articleSchema.safeParse({ ...validArticle, hero: './hero.webp' }).success).toBe(false)
+  })
+
   it('bad frontmatter throws ContentError naming file and field', () => {
     const bad = path.join(__dirname, '__fixtures__/bad-topic')
     expect(() => getArticles({ root: bad })).toThrowError(ContentError)

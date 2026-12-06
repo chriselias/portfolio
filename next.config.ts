@@ -65,10 +65,35 @@ const withMDX = createMDX({
   },
 })
 
+// Project pages from the old site. Remove a slug here before reusing it for a new project.
+const oldProjectSlugs = [
+  'goldn',
+  'ohla',
+  'project-2',
+  'devlinks',
+  'review-generation',
+  'think-like-a-professor',
+]
+
+// URLs from the old site, so existing links and search results don't 404.
+const oldSiteRedirects = [
+  { source: '/blog', destination: '/writing' },
+  { source: '/blog/:path*', destination: '/writing' },
+  { source: '/tags', destination: '/writing' },
+  { source: '/tags/:path*', destination: '/writing' },
+  { source: '/about', destination: '/#about' },
+  { source: '/contact', destination: '/#elsewhere' },
+  { source: '/static/docs/Chris-Elias-Resume.pdf', destination: '/experience' },
+  ...oldProjectSlugs.map((slug) => ({ source: `/projects/${slug}`, destination: '/projects' })),
+].map((r) => ({ ...r, permanent: true }))
+
 const nextConfig: NextConfig = {
   pageExtensions: ['ts', 'tsx', 'md', 'mdx'],
   async headers() {
     return [{ source: '/(.*)', headers: securityHeaders }]
+  },
+  async redirects() {
+    return oldSiteRedirects
   },
 }
 
